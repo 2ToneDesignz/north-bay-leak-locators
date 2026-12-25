@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Draft only: remove the next line when the site goes live -->
+<meta name="robots" content="noindex">
+<!-- Draft only: photos load from Wikimedia Commons. Save copies into the site before it goes live. -->
+<title>Leak Detection and Utility Locating in the Bay Area | North Bay Leak Locators</title>
+<meta name="description" content="Slab leak detection, sewer inspections, underground utility locating and odor detection for Bay Area homeowners and contractors.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;500;600&family=Barlow+Semi+Condensed:wght@400;600&family=Metal+Mania&display=swap">
+<style>
+:root{--navy:#071a30;--pale:#d6e4f2;--gold:#ffc72c}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:60px}
+body{margin:0;background:var(--navy);color:#fff;font:19px/1.55 "Barlow Semi Condensed",system-ui,sans-serif;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+h1,h2,h3,.name,.btn,.tag{font-family:"Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.035em;text-transform:uppercase}
+h1,h2{font-weight:400;line-height:1.06;text-wrap:balance;text-shadow:0 1px 14px #071a30cc}
+h1{font-size:clamp(2.4rem,4.3vw,4.6rem);margin:0}
+.gold{color:var(--gold)}
+h2{font-size:clamp(2.6rem,4.6vw,4.2rem);margin:0 0 20px}
+h3{margin:0 0 4px;font-size:1.9rem;font-weight:400}
+p{margin:0 0 18px;max-width:50ch;color:var(--pale);text-shadow:0 1px 8px #071a30}
+.wrap{width:100%;max-width:1180px;margin:auto;padding:0 22px}
+.todo{background:#ffe88a;color:#3a2e00;padding:0 5px;border-radius:3px;text-shadow:none}
+
+/* Wispy banner: no box, just a soft mist that fades out below the menu */
+header{position:fixed;inset:0 0 auto;z-index:3;padding:4px 0 26px;text-shadow:0 1px 8px #071a30,0 0 3px #071a30}
+header::before,header::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+header::before{background:linear-gradient(#071a30b3,#071a3059 60%,#071a3000);backdrop-filter:blur(16px);mask-image:linear-gradient(#000 62%,#0000)}header .btn{text-shadow:none}
+header::after{filter:blur(12px);background:radial-gradient(26% 34% at 16% 62%,#b4c6dc3d,#b4c6dc00),radial-gradient(20% 24% at 47% 78%,#a9bfd830,#a9bfd800),radial-gradient(28% 32% at 80% 58%,#b4c6dc38,#b4c6dc00)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;min-height:66px}.name{display:flex;align-items:center;gap:12px;font-size:1.2rem;font-weight:500}
+.name svg{width:84px;height:84px;margin:-6px 0;flex:none}
+.brand{font-size:1.12rem;font-weight:400;line-height:1}
+.brand b{display:block;color:var(--gold);font-size:1.75rem;font-weight:600}
+.headline{position:relative;width:max-content;max-width:100%}.hero .big{width:210px;height:210px;margin:20px 0}@media(min-width:760px){.headline{margin-left:clamp(-.5in,calc((1180px - 100vw)/2 - 10px),-10px)}.hero .big{position:absolute;left:calc(100% + 58px);top:-12px;width:clamp(180px,20vw,300px);height:clamp(180px,20vw,300px);margin:0}}@media(min-width:1000px){.hero .big{top:calc(var(--h)*-.1634 - 8px);width:min(25.8vw,460px);height:min(25.8vw,460px)}}.badge{display:block;width:300px;height:300px;margin-bottom:24px;filter:drop-shadow(0 8px 16px #000a)}
+nav{display:none;gap:30px;align-items:center}
+nav a:not(.btn){color:#fff;text-decoration:none}.brand,nav a{white-space:nowrap}@media(max-width:959px){nav a:not(.btn){display:none}}
+
+/* Blended photos. Each .bg spills past its section and fades out along a soft wavy edge, so neighbours melt together.
+   --show sets how bright a photo is; --side fades one side of it more than the other. */
+main{position:relative;isolation:isolate;overflow:clip}
+.blend{position:relative}
+.bg{position:absolute;z-index:-1;inset:-190px 0;opacity:var(--show,.8);
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cfilter id='b' x='-30%25' y='-30%25' width='160%25' height='160%25'%3E%3CfeGaussianBlur stdDeviation='5'/%3E%3C/filter%3E%3Cpath filter='url(%23b)' d='M-30 24C10 2 36 34 62 17S110 12 130 20V80C104 96 74 70 48 84S0 74-30 88Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+.bg.alt{mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cfilter id='b' x='-30%25' y='-30%25' width='160%25' height='160%25'%3E%3CfeGaussianBlur stdDeviation='5'/%3E%3C/filter%3E%3Cpath filter='url(%23b)' d='M-30 13C2 28 28 8 52 20S96 28 130 12V86C98 72 72 94 44 80S4 92-30 78Z'/%3E%3C/svg%3E")}
+.bg img{display:block;width:100%;height:100%;object-fit:cover;mask-image:var(--side,none);
+  /* Softens hard edges: a touch of blur, less contrast. Raise the px number for more blur. */
+  filter:blur(var(--soft,.4px)) contrast(.88) saturate(.9);transform:scale(1.015)}
+/* 3D buttons: the solid lower edge drops away when pressed */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 30px;border-radius:14px;color:#0b2556;font-size:1.4rem;line-height:1.35;font-weight:600;text-decoration:none;
+  background:linear-gradient(#ffdf80,#ffc72c 55%,#f5b80f);--edge:#a87800;
+  box-shadow:inset 0 2px 0 #ffffff80,0 7px 0 var(--edge),0 14px 24px #000a;transition:transform .09s,box-shadow .09s}
+.btn.blue{color:#fff;background:linear-gradient(#3f6cc4,#1d428a 60%,#193a7a);--edge:#0c2150}
+.btn:hover{transform:translateY(2px);box-shadow:inset 0 2px 0 #ffffff80,0 5px 0 var(--edge),0 9px 16px #000a}
+.btn:active{transform:translateY(6px);box-shadow:inset 0 2px 0 #ffffff55,0 1px 0 var(--edge),0 3px 6px #000a}
+.btn svg{width:22px;height:22px;flex:none}
+nav .btn{padding:7px 22px;font-size:1.25rem}
+.actions{display:flex;flex-wrap:wrap;gap:20px;margin:28px 0 14px}
+
+/* The bridge is placed so its tallest tower tops out about an inch under the banner, and the water fades away. */
+.hero{--w:max(100vw,1000px);--h:calc(var(--w)*.5625);--top:calc(182px - var(--h)*.153);padding:calc(var(--top) + var(--h)*.6 + 8px) 0 clamp(250px,30vw,460px)}
+.hero .bridge{position:absolute;z-index:-1;top:var(--top);left:calc((100vw - var(--w))*.8);width:var(--w);height:var(--h);max-width:none;
+  mask-image:linear-gradient(#0000,#000 14%,#000 58%,#000a 72%,#0005 88%,#0000)}
+/* Low, patchy fog: separate drifting banks with clear gaps, sitting around the bottom half of the buildings */
+.fog{position:absolute;z-index:-1;inset:auto -12% -70px;height:300px;pointer-events:none;filter:blur(18px);opacity:.6;
+  background:radial-gradient(17% 30% at 17% 62%,#b4c6dc80,#b4c6dc00),radial-gradient(12% 20% at 36% 82%,#a9bfd870,#a9bfd800),radial-gradient(19% 26% at 62% 66%,#b4c6dc75,#b4c6dc00),radial-gradient(12% 32% at 88% 56%,#b4c6dc70,#b4c6dc00);
+  animation:drift 46s ease-in-out infinite alternate}
+.hero .fog{inset:calc(var(--top) + var(--h)*.6 + 20vw) -12% auto;height:25vw;opacity:.9}
+@keyframes drift{from{transform:translateX(-4%)}to{transform:translateX(4%)}}
+.area{margin:14px 0 0;max-width:none;color:#fff;font:500 clamp(1.25rem,1.9vw,1.9rem)/1.25 "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.05em;text-transform:uppercase;text-shadow:0 1px 12px #071a30}
+.area .gold{display:inline-block;margin-left:.5em}
+#contact .area{margin:0 0 14px}
+@media(max-width:759px){.area .gold{display:block;margin-left:0}}
+.hero .tag{position:absolute;top:88px;margin:0;max-width:none;color:#fff;font-size:clamp(1.3rem,2.4vw,2.5rem);font-weight:400;line-height:1.3;text-shadow:0 1px 12px #071a30}
+.area .more{display:block;margin-left:0}
+.rush{display:block;font-size:clamp(2.05rem,4.4vw,4.2rem);font-weight:600;line-height:1.08;text-shadow:0 2px 3px #000,0 0 26px #ffc72c80}.rush small{display:block;color:#fff;font-size:max(.95rem,.36em);font-weight:500;line-height:1.2;text-shadow:0 1px 6px #000}
+@media(min-width:760px){.rush{margin-bottom:10px}}
+.hero .bg{--show:.5;inset:calc(var(--top) + var(--h)*.6 + max(70px,6vw)) 0 -170px;--side:linear-gradient(90deg,#0007,#000 65%)}
+.hero .bg img{object-position:80% 50%}
+
+.who .cols{display:grid;gap:0 60px}
+.half>*{position:relative}
+.half{padding-top:clamp(270px,31vw,430px)}
+.half p{color:#fff;font-size:1.15rem;text-shadow:0 1px 10px #071a30,0 0 22px #071a30}
+.who{padding-bottom:40px}
+.who .bg img{object-position:50% 30%}.who .left img{object-position:3% 30%}
+.who .left{--show:.46;bottom:42%}
+.who .right{--show:.5;top:34%}
+.dim{position:absolute;z-index:-1;inset:auto 0 -60px;height:420px;background:linear-gradient(#071a3000,#071a30d9 45%,#071a3000)}
+
+.under{padding:120px 0 130px}
+.under .bg{--show:.95;--side:linear-gradient(90deg,#000c,#000 40%)}
+.under .bg img{object-position:30% 40%}
+.two{display:grid;gap:34px}.lines{list-style:none;margin:0;padding:6px 24px;border-radius:20px;background:#071a30c7;backdrop-filter:blur(8px);border:1px solid #ffffff2b}
+.lines li{display:flex;align-items:center;gap:16px;padding:16px 0;font-size:1.1rem}
+.lines li+li{border-top:1px solid #ffffff24}
+.lines svg{width:26px;height:26px;flex:none;color:var(--gold)}
+
+.local{padding:110px 0 50px}
+.towns{margin-top:40px}
+.towns h3{font-size:clamp(1.8rem,2.7vw,2.4rem);line-height:1.15;margin-bottom:12px}
+.towns p{max-width:none;margin-bottom:10px;color:#fff;font-size:1.15rem}
+.towns b{display:block}
+.towns span{white-space:nowrap}.towns h3 span{white-space:normal}
+.save{padding:130px 0 120px}
+.save .bg{--show:.55}.cities .bg{--show:.5}.under .bg img{filter:brightness(.62)}@media(max-width:759px){.under .bg img{filter:brightness(.42)}}#local .info{clear:both}
+.lead{font-size:1.25rem;color:#fff;text-shadow:0 1px 10px #071a30}
+.info h3{font-size:2rem}
+.contact{--gh:clamp(640px,75vw,1150px);padding:calc(var(--gh)*.65 - 160px) 0 90px}
+.contact .bg{--show:.62;bottom:auto;height:var(--gh);--side:linear-gradient(90deg,#0009,#000 60%)}
+.info{display:grid;gap:12px;margin-top:34px}
+.info div{background:#071a30b8;backdrop-filter:blur(8px);border:1px solid #ffffff2e;border-radius:14px;padding:14px 18px}
+.info b{display:block;margin-bottom:3px}
+footer{padding:26px 0;font-size:.9rem;color:#a9bccf}
+footer p,footer a{color:#a9bccf}
+.bar{position:fixed;inset:auto 0 0;z-index:3;display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:12px 16px calc(18px + env(safe-area-inset-bottom));background:#071a30f0;border-top:1px solid #ffffff24}
+.bar .btn{padding:12px 8px}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(min-width:760px){
+  body{padding-bottom:0}
+  .bar{display:none}
+  nav{display:flex}
+  .contact .badge{position:absolute;margin-top:-330px}
+  .who .cols,.two{grid-template-columns:1fr 1fr}
+  .who .left{right:36%;bottom:-120px;--side:linear-gradient(90deg,#000 50%,#0000 97%)}
+  .who .right{left:40%;top:-120px;--side:linear-gradient(270deg,#000 45%,#0000 97%)}
+  .two{align-items:center;gap:56px}
+  .info{grid-template-columns:repeat(3,1fr)}
+}
+/* On phones the bottom Call/Text bar does the job of the top button */
+@media(max-width:759px){.bg{--soft:.2px}.hero .fog{top:calc(var(--top) + var(--h)*.6 + 345px);height:260px}.half{background:linear-gradient(#071a3000 45%,#071a30b8 72%,#071a3000)}.hero{padding-bottom:400px}.hero .bg{top:calc(var(--top) + var(--h)*.6 + 175px)}.hero .actions{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}.fog{animation:none}}
+.cities .info span{white-space:nowrap}.cities .lead{margin:26px 0 0}
+@media(min-width:760px){.cities .info{grid-template-columns:1fr 1fr}}
+/* Photo box and chat */
+.card{max-width:640px;margin-top:34px;padding:22px;border-radius:18px;background:#071a30d9;border:1px solid #ffffff2e}
+.card h3{font-size:2rem}.card label{display:block;margin:0 0 12px}
+.field{display:block;width:100%;margin-top:4px;padding:11px 13px;border-radius:10px;border:1px solid #ffffff4d;background:#0b2340;color:#fff;font:inherit}
+.drop{padding:18px;border:2px dashed #ffc72c99;border-radius:12px;text-align:center;cursor:pointer}.drop.over{background:#ffffff1a}
+.drop:focus-within{outline:3px solid #fff}
+.hide{position:absolute;width:1px;height:1px;opacity:0}
+.thumbs{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}.thumbs button{position:relative;padding:0;border:0;background:none;cursor:pointer}
+.thumbs img{display:block;width:72px;height:72px;object-fit:cover;border-radius:9px}.thumbs i{position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;background:#fff;color:#071a30;font:600 15px/22px sans-serif}
+.card .btn,.chat .btn,.chatbtn{border:0;cursor:pointer}.btn:disabled{opacity:.6;cursor:default}
+.say{margin:12px 0 0;color:#fff}
+.chatbtn{position:fixed;right:18px;bottom:calc(104px + env(safe-area-inset-bottom));z-index:4;padding:11px 20px}
+.chat{position:fixed;right:12px;bottom:12px;z-index:5;display:flex;flex-direction:column;width:min(390px,calc(100vw - 24px));height:min(580px,calc(100dvh - 24px));border-radius:18px;overflow:hidden;background:#0a2038;border:1px solid #ffffff40;box-shadow:0 24px 60px #000c}
+.chat[hidden]{display:none}
+.chat header{all:unset;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#1d428a;font-weight:600}
+.chat header::before,.chat header::after{display:none}
+.chat header button{border:0;background:none;color:#fff;font-size:1.7rem;line-height:1;cursor:pointer;padding:4px 8px}
+.log{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.log p{margin:0;padding:9px 13px;max-width:85%;border-radius:14px;background:#1a3557;color:#fff;text-shadow:none;white-space:pre-wrap;overflow-wrap:anywhere}
+.log .me{align-self:flex-end;background:#ffc72c;color:#071a30}
+.chat form{display:flex;flex-wrap:wrap;gap:10px;padding:12px;border-top:1px solid #ffffff26}
+.chat form .field{flex:1;min-width:0;margin:0}.chat form .btn{padding:8px 16px;font-size:1.15rem}
+@media(min-width:760px){.chatbtn{bottom:22px}}
+/* Room to breathe: wider letters, more space, and lines that step across instead of stacking */
+h1,h2{letter-spacing:.065em;line-height:1.24}
+h1>span{display:block}h1>span+span{margin-left:.7em}h1>span+span+span{margin-left:2.1em}
+h2 .gold{display:block;margin-left:.9em}h2{margin-bottom:30px}
+h3{letter-spacing:.07em;margin-bottom:10px;line-height:1.2}
+p,.info div,.lines{line-height:1.75}.lead{font-size:1.35rem}
+.area{margin-top:38px;font-size:clamp(1.45rem,2.2vw,2.3rem);letter-spacing:.1em}
+.area .places{display:grid;grid-template-columns:auto auto;justify-content:start;gap:14px 34px;margin:20px 0 0;font-size:1.1em}
+.places span:nth-child(even){transform:translateY(12px)}
+#contact .area{margin-bottom:44px}.hero .actions{margin-top:54px}
+.info{gap:22px;margin-top:46px}.info div{padding:22px 24px;background:#071a3094;backdrop-filter:blur(3px)}
+.cities .info{gap:44px 70px}.cities .info div{padding:0;border:0;background:none;backdrop-filter:none;font-size:1.3rem;text-shadow:0 1px 8px #071a30,0 0 20px #071a30}
+.cities .info span{display:inline-block;margin:0 1.1em .3em 0}.cities .lead{margin-top:60px}
+.side{display:none}
+@media(min-width:760px){
+  .area .places{grid-template-columns:repeat(4,auto);gap:0 clamp(34px,5vw,76px)}
+  .places span:nth-child(even){transform:translateY(22px)}
+  .info:not(.cities .info)>div:nth-child(even){transform:translateY(34px)}
+  .cities .info>div:nth-child(even){transform:translateY(56px)}.cities .lead{margin-top:110px}
+  .local{padding-bottom:110px}.save .actions{margin-top:70px}
+  .save h2,.save .lead{margin-left:38%}
+}
+@media(min-width:1340px){.side{display:block;position:absolute;top:120px;right:22px;writing-mode:vertical-rl;color:#ffc72cb3;font:400 2.1rem/1 "Barlow Condensed",sans-serif;letter-spacing:.3em;text-transform:uppercase;text-shadow:0 1px 10px #071a30}.side.left{right:auto;left:22px;transform:rotate(180deg)}}
+@media(max-width:759px){h1,h2{letter-spacing:.045em}h1>span+span{margin-left:.35em}h1>span+span+span{margin-left:.35em}h2 .gold{margin-left:.45em}.chatbtn{width:56px;height:54px;padding:0;font-size:0;gap:0}.chatbtn svg{width:26px;height:26px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <path id="arcTop" d="M-222 0A222 222 0 0 1 222 0"/>
+    <path id="arcBot" d="M-262 0A262 262 0 0 0 262 0"/>
+    <g id="wrench" stroke="#04101f" stroke-width="7" stroke-linejoin="round">
+      <path fill="#ffc72c" d="M-15 178Q0 196 15 178L12 -52H-12Z"/>
+      <path fill="none" stroke-width="5" d="M0 160V-20"/>
+      <path fill="#dfe9f7" d="M-14 -48 -28 -78V-112H30L24 -98 14 -88 15 -48Z"/>
+      <path fill="#dfe9f7" d="M-22 -112V-166Q-22 -184 -4 -184H40L58 -164 50 -140 42 -146 34 -138 26 -146 18 -138 8 -144V-112Z"/>
+      <path fill="#1d428a" d="M-34 -106H-6V-84H-34Z"/>
+      <path fill="none" stroke-width="3" d="M-27 -106V-84M-20 -106V-84M-13 -106V-84"/>
+    </g>
+    <path id="drop" d="M0 -22C7 -10 14 -3 14 7A14 14 0 0 1 -14 7C-14 -3 -7 -10 0 -22Z"/>
+    <g id="skull"><g transform="translate(0 6)">
+    <use href="#wrench" transform="rotate(-48) scale(-1.02 1.02)"/><use href="#wrench" transform="rotate(48) scale(1.02)"/>
+    <g transform="translate(0 6)" stroke="#04101f" stroke-linejoin="round" stroke-linecap="round">
+      <path fill="#fff" stroke-width="9" d="M0 -135C75 -135 112 -88 110 -30 109 0 98 18 92 34 88 48 88 60 78 68 66 76 54 74 51 84L46 124Q0 142 -46 124L-51 84C-54 74 -66 76 -78 68 -88 60 -88 48 -92 34 -98 18 -109 0 -110 -30 -112 -88 -75 -135 0 -135Z"/>
+      <path fill="#b4c8e6" stroke="none" d="M62 -112C96 -90 107 -60 105 -28 104 0 94 18 87 34 84 46 84 56 75 63 64 70 50 70 46 82L42 118 30 122 34 74C60 60 78 40 84 0 88 -40 84 -80 62 -112Z"/>
+      <path fill="#04101f" stroke-width="4" d="M15 12 92 -24C98 12 86 44 56 46 30 47 15 34 15 12ZM-15 12-92 -24C-98 12-86 44-56 46-30 47-15 34-15 12Z"/>
+      <circle cx="54" cy="16" r="10" fill="#ffc72c" stroke="none"/><circle cx="-54" cy="16" r="10" fill="#ffc72c" stroke="none"/>
+      <path fill="#04101f" stroke-width="3" d="M0 38 15 68Q7 74 0 65-7 74-15 68Z"/>
+      <path fill="none" stroke-width="6" d="M-48 98Q0 110 48 98M-32 84-30 126M-16 86-15 130M0 87V132M16 86 15 130M32 84 30 126"/>
+      <path fill="none" stroke-width="5" d="M-52 -122-40 -96-56 -80-38 -58-46 -44M8 -14 16 -30M-8 -14-16 -30M74 58 62 50M-74 58-62 50"/>
+      <use href="#drop" transform="translate(0 -74) scale(1.35)" fill="#1d428a" stroke-width="4"/>
+      <path fill="none" stroke-width="32" d="M-122 -16A122 138 0 0 1 122 -16"/>
+      <path fill="none" stroke="#ffc72c" stroke-width="18" d="M-122 -16A122 138 0 0 1 122 -16"/>
+      <g fill="#1d428a" stroke-width="8"><rect x="100" y="-50" width="48" height="98" rx="20"/><rect x="-148" y="-50" width="48" height="98" rx="20"/></g>
+      <path fill="none" stroke="#ffc72c" stroke-width="7" d="M124 -28V26M-124 -28V26"/>
+    </g>
+  </g></g>
+  </defs>
+  <symbol id="mark" viewBox="-200 -200 400 400"><use href="#skull"/></symbol>
+  <symbol id="badge" viewBox="-292 -292 584 584"><circle r="288" fill="#04101f"/><circle r="280" fill="#1d428a" stroke="#ffc72c" stroke-width="9"/>
+  <circle r="203" fill="#071a30" stroke="#ffc72c" stroke-width="7"/>
+  <g font-family="Metal Mania" text-anchor="middle" font-size="63" fill="#fff" stroke="#04101f" stroke-width="9" paint-order="stroke" stroke-linejoin="round" letter-spacing="3">
+    <text><textPath href="#arcTop" startOffset="50%">NORTH BAY</textPath></text>
+    <text font-size="58"><textPath href="#arcBot" startOffset="50%">LEAK LOCATORS</textPath></text>
+  </g>
+  <use href="#drop" x="-242" fill="#ffc72c"/><use href="#drop" x="242" fill="#ffc72c"/><use href="#skull"/></symbol>
+  <symbol id="phone" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 2.6 9.5 2l2 5-2.3 1.9a13 13 0 0 0 5.900 5.900L17 12.500l5 2-.6 2.900c-.3 1.700-1.700 2.900-3.400 2.700C10.500 19.300 4.700 13.500 3.900 6c-.2-1.700 1-3.100 2.700-3.400z"/></symbol>
+  <symbol id="text" viewBox="0 0 24 24"><path fill="currentColor" d="M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-8l-6 5v-5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/></symbol>
+</svg>
+
+<header><div class="wrap">
+  <span class="name"><svg aria-hidden="true"><use href="#mark"/></svg><span class="brand"><b>North Bay</b> Leak Locators</span></span>
+  <nav><a href="#services">Services</a><a href="#who">Who we help</a><a href="#contractors">Contractors</a><a href="#lines">What’s down there</a><a class="btn" href="#contact">Contact</a></nav>
+</div></header>
+
+<main>
+<section class="blend hero">
+  <img class="bridge" src="https://commons.wikimedia.org/wiki/Special:FilePath/San_Francisco_Bay_Bridge_Western_Span_at_night.jpg?width=1920" alt="" fetchpriority="high">
+  <div class="bg"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/View_of_the_Ferry_Building_from_Pier_1,_San_Francisco_dllu.jpg?width=1920" alt=""></div>
+  <div class="fog"></div>
+  <div class="wrap">
+    <p class="tag"><span class="rush gold">Rush service available <small>Subject to availability</small></span>Know what’s buried before you dig</p>
+    <div>
+    <div class="headline"><h1><span>Private utility locating</span> <span class="gold">for Bay Area homeowners</span> <span class="gold">and contractors</span></h1><svg class="badge big" role="img" aria-label="North Bay Leak Locators logo"><use href="#badge"/></svg></div>
+    <p class="area">Serving the whole Bay Area <span class="places gold"><span>East Bay</span> <span>North Bay</span> <span>Oakland</span> <span>San Francisco</span></span></p>
+    <div class="actions"><a class="btn" href="#contact"><svg aria-hidden="true"><use href="#phone"/></svg>Contact us</a></div></div>
+  </div>
+</section>
+
+<section id="services" class="blend local">
+  <div class="fog"></div>
+  <div class="wrap">
+    <h2>What <span class="gold">we do</span></h2>
+    <div class="info" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))">
+      <div><h3 class="gold">Slab leak detection</h3>We track down water leaks under your concrete floor.</div>
+      <div><h3 class="gold">Sewer inspections</h3>We check your sewer line and show you what we find.</div>
+      <div><h3 class="gold">Underground utilities</h3>We find where the buried lines run before anyone digs.</div>
+      <div><h3 class="gold">Odor detection</h3>Something stinks? We hunt down where it’s coming from.</div>
+    </div>
+  </div>
+</section>
+
+<section id="who" class="blend who">
+  <div class="bg left"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Grand_Lake_Theater_at_night_(49271555211).jpg?width=1280" alt="" loading="lazy"></div>
+  <div class="bg alt right"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/USA-Oakland-Tribune_Building_and_Tower-4.jpg?width=960" alt="" loading="lazy"></div>
+  <div class="fog"></div>
+  <div class="dim"></div>
+  <div class="wrap cols">
+    <div class="half"><h2>Homeowners</h2><p>Putting in a fence, deck, pool, patio or trees? Find out where your lines run first.</p></div>
+    <div class="half"><h2>Contractors</h2><p>Trenching, digging or drilling on private property? Get the lines located first and save your crew time and money.</p></div>
+  </div>
+</section>
+
+<section id="cities" class="blend local cities">
+  <div class="bg"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Lafayette,_CA.jpg?width=1920" alt="" loading="lazy"></div>
+  <div class="fog"></div>
+  <div class="wrap">
+    <h2>Cities <span class="gold">we service</span></h2>
+    <div class="info">
+      <div><h3 class="gold">East Bay</h3><span>Oakland</span> <span>Berkeley</span> <span>Piedmont</span> <span>Lafayette</span> <span>Moraga</span> <span>Orinda</span> <span>Walnut Creek</span> <span>Danville</span> <span>San Ramon</span> <span>Alamo</span> <span>Blackhawk</span> <span>Pleasanton</span></div>
+      <div><h3 class="gold">North Bay</h3><span>Tiburon</span> <span>Belvedere</span> <span>Sausalito</span> <span>Mill Valley</span> <span>Ross</span> <span>Kentfield</span> <span>Larkspur</span></div>
+      <div><h3 class="gold">San Francisco</h3><span>All over the city</span></div>
+      <div><h3 class="gold">San Jose</h3>San Jose is negotiable. Give us a call.</div>
+    </div>
+    <p class="lead">Don’t see your city? Give us a call.</p>
+  </div>
+</section>
+
+<section id="local" class="blend local">
+  <span class="side" aria-hidden="true">Bay Area local</span>
+  <div class="fog"></div>
+  <div class="wrap">
+    <h2>Your neighbor, <span class="gold">not a big company.</span></h2>
+    <p class="lead">We live here too. When you hire us, your money stays with a local family, right here in the Bay.</p>
+    <div class="info">
+      <div><h3 class="gold">Small business</h3>To us you’re a neighbor, not a number.</div>
+      <div><h3 class="gold">Family-owned</h3>We treat your place like it’s our own family’s.</div>
+      <div><h3 class="gold">Lifelong Bay Area resident</h3>We’ve been here our whole life. This is home.</div>
+    </div>
+
+  </div>
+</section>
+
+<section id="contractors" class="blend save">
+  <span class="side left" aria-hidden="true">We locate, you dig</span>
+  <div class="bg"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Lake_Merritt_reflections.jpg?width=1920" alt="" loading="lazy"></div>
+  <div class="fog"></div>
+  <div class="wrap">
+    <h2>Contractors: save time. <span class="gold">Save money.</span></h2>
+    <p class="lead">Call us out before your crew digs. We find the lines fast, so you’re not paying labor to go hunting for them with a shovel.</p>
+    <div class="info">
+      <div><h3 class="gold">Save time</h3>Your crew shows up knowing where the lines run and gets straight to work.</div>
+      <div><h3 class="gold">Save money</h3>Fewer paid hours spent digging around looking for a pipe.</div>
+      <div><h3 class="gold">We locate, you dig</h3>We don’t do the digging. We show you where the lines are, and your crew takes it from there.</div>
+    </div>
+    <div class="actions"><a class="btn" href="#contact"><svg aria-hidden="true"><use href="#phone"/></svg>Call us out</a></div>
+  </div>
+</section>
+
+<section id="lines" class="blend under">
+  <div class="bg alt"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Point_Bonita_Lighthouse_(8088588033).jpg?width=1920" alt="" loading="lazy"></div>
+  <div class="fog"></div>
+  <div class="wrap two">
+    <div>
+      <h2>What’s under <span class="gold">your property?</span></h2>
+      <p>Buried lines don’t always run where you’d expect, and old ones may not be on any drawing.</p>
+      <p>We come out, look for the private lines on your property, and show you where they run, so you can plan your dig around them.</p>
+    </div>
+    <div>
+      <ul class="lines">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 1 4 14h7l-2 9 11-14h-7z"/></svg>Power to a garage, shed or yard lights</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1s8 9 8 14a8 8 0 0 1-16 0c0-5 8-14 8-14z"/></svg>Water and sewer lines</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13 1c1 5 7 8 7 14a8 8 0 0 1-16 0c0-3 2-5 3-7 1 2 2 3 3 3 1-3 1-7 3-10z"/></svg>Gas lines to a grill or fire pit</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 2h6v3h3a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4h3z"/></svg>Propane and septic lines</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" aria-hidden="true"><path d="M12 22V11M12 9Q9 3 3 5M12 9q3-6 9-4M12 7V2M8 22h8"/></svg>Sprinkler lines and pet fences</li>
+      </ul>
+      <p style="margin:16px 0 0"><span class="todo">[Confirm which of these he can locate]</span></p>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="blend contact">
+  <div class="bg"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Golden_Gate_Fog_-_Flickr_-_romainguy.jpg?width=1920" alt="" loading="lazy"></div>
+  <div class="fog"></div>
+  <div class="wrap">
+    <svg class="badge" role="img" aria-label="North Bay Leak Locators logo"><use href="#badge"/></svg>
+    <h2>Ready to dig? <span class="gold">Talk to us first.</span></h2>
+    <p class="area">Serving the whole Bay Area <span class="places gold"><span>East Bay</span> <span>North Bay</span> <span>Oakland</span> <span>San Francisco</span></span></p>
+    <p>Small, family-owned and local. Tell us the address, what you’re digging, and when.</p>
+    <!-- When the phone number is known, change the Call and Text links here and in the bottom bar to tel: and sms: -->
+    <div class="actions">
+      <a class="btn" href="#contact"><svg aria-hidden="true"><use href="#phone"/></svg>Call now</a>
+      <a class="btn blue" href="#contact"><svg aria-hidden="true"><use href="#text"/></svg>Send a text</a>
+    </div>
+    <form class="card" id="photos">
+      <h3 class="gold">Send us photos</h3>
+      <p>Got something tricky? Show us what we’re dealing with.</p>
+      <label>Your name<input class="field" name="name" autocomplete="name" required maxlength="100"></label>
+      <label>Phone or email<input class="field" name="contact" required maxlength="150"></label>
+      <label>What’s going on?<textarea class="field" name="message" rows="3" maxlength="2000"></textarea></label>
+      <label class="drop">Tap to add photos, or drop them here (up to 6)<input class="hide" type="file" accept="image/*" multiple></label>
+      <div class="thumbs"></div>
+      <button class="btn">Send photos</button>
+      <p class="say" role="status"></p>
+    </form>
+    <div class="info">
+      <div><b>Phone</b><span class="todo">[phone number]</span></div>
+      <div><b>Email</b><span class="todo">[email]</span></div>
+      <div><b>Hours</b><span class="todo">[hours]</span></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <p>Locate marks are approximate. Dig carefully by hand near any mark, and follow your state’s digging rules.</p>
+  <details><summary>Photo credits</summary>
+    <p>Photos are cropped, darkened and blended.
+    <a href="https://commons.wikimedia.org/wiki/File:San_Francisco_Bay_Bridge_Western_Span_at_night.jpg">Bay Bridge</a> and <a href="https://commons.wikimedia.org/wiki/File:View_of_the_Ferry_Building_from_Pier_1,_San_Francisco_dllu.jpg">Ferry Building</a> by Dllu, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>.
+    <a href="https://commons.wikimedia.org/wiki/File:Grand_Lake_Theater_at_night_(49271555211).jpg">Grand Lake Theatre</a> by Daniel Ramirez and <a href="https://commons.wikimedia.org/wiki/File:Point_Bonita_Lighthouse_(8088588033).jpg">Point Bonita Lighthouse</a> by Don McCullough, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>.
+    <a href="https://commons.wikimedia.org/wiki/File:Lake_Merritt_reflections.jpg">Lake Merritt</a> by Poshotenk, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>.
+    <a href="https://commons.wikimedia.org/wiki/File:Lafayette,_CA.jpg">Lafayette hills</a> by Stacey Baca, <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a>.
+    <a href="https://commons.wikimedia.org/wiki/File:USA-Oakland-Tribune_Building_and_Tower-4.jpg">Tribune Tower</a> by Eugene Zelenko, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>.
+    <a href="https://commons.wikimedia.org/wiki/File:Golden_Gate_Fog_-_Flickr_-_romainguy.jpg">Golden Gate Bridge</a> by Romain Guy, CC0.</p>
+  </details>
+</div></footer>
+
+<div class="bar">
+  <a class="btn" href="#contact"><svg aria-hidden="true"><use href="#phone"/></svg>Call</a>
+  <a class="btn blue" href="#contact"><svg aria-hidden="true"><use href="#text"/></svg>Text</a>
+</div>
+<button class="btn blue chatbtn" type="button" aria-label="Chat" aria-expanded="false" aria-controls="chat"><svg aria-hidden="true"><use href="#text"/></svg>Chat</button>
+<section class="chat" id="chat" role="dialog" aria-label="Chat with North Bay Leak Locators" hidden>
+  <header><span>North Bay Leak Locators</span><button type="button" aria-label="Close chat">&times;</button></header>
+  <div class="log" role="log"></div>
+  <form></form>
+</section>
+<script src="lead.js"></script>
+</body>
+</html>
