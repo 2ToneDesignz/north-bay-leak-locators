@@ -145,7 +145,10 @@ footer p,footer a{color:#a9bccf}
 .thumbs img{display:block;width:72px;height:72px;object-fit:cover;border-radius:9px}.thumbs i{position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;background:#fff;color:#071a30;font:600 15px/22px sans-serif}
 .card .btn,.chat .btn,.chatbtn{border:0;cursor:pointer}.btn:disabled{opacity:.6;cursor:default}
 .say{margin:12px 0 0;color:#fff}
-.chatbtn{position:fixed;right:18px;bottom:calc(104px + env(safe-area-inset-bottom));z-index:4;padding:11px 20px}
+/* Chat button lives in the top bar, so it is always in sight */
+.chatbtn{flex:none;padding:13px 26px;font-size:1.75rem;white-space:nowrap;animation:glow 2.2s ease-in-out infinite alternate}.chatbtn svg{width:30px;height:30px}
+@keyframes glow{from{filter:drop-shadow(0 0 3px #ffc72c66)}to{filter:drop-shadow(0 0 16px #ffc72ce6)}}
+@media(prefers-reduced-motion:reduce){.chatbtn{animation:none;filter:drop-shadow(0 0 10px #ffc72cb3)}}
 .chat{position:fixed;right:12px;bottom:12px;z-index:5;display:flex;flex-direction:column;width:min(390px,calc(100vw - 24px));height:min(580px,calc(100dvh - 24px));border-radius:18px;overflow:hidden;background:#0a2038;border:1px solid #ffffff40;box-shadow:0 24px 60px #000c}
 .chat[hidden]{display:none}
 .chat header{all:unset;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#1d428a;font-weight:600}
@@ -156,7 +159,8 @@ footer p,footer a{color:#a9bccf}
 .log .me{align-self:flex-end;background:#ffc72c;color:#071a30}
 .chat form{display:flex;flex-wrap:wrap;gap:10px;padding:12px;border-top:1px solid #ffffff26}
 .chat form .field{flex:1;min-width:0;margin:0}.chat form .btn{padding:8px 16px;font-size:1.15rem}
-@media(min-width:760px){.chatbtn{bottom:22px}}
+@media(min-width:760px){.chat{top:104px;bottom:auto;height:min(580px,calc(100dvh - 120px))}header .wrap{gap:26px}nav{margin-left:auto}}
+@media(max-width:1099px){nav a:not(.btn){display:none}}
 /* Room to breathe: wider letters, more space, and lines that step across instead of stacking */
 h1,h2{letter-spacing:.065em;line-height:1.24}
 h1>span{display:block}h1>span+span{margin-left:.7em}h1>span+span+span{margin-left:2.1em}
@@ -180,7 +184,7 @@ p,.info div,.lines{line-height:1.75}.lead{font-size:1.35rem}
   .save h2,.save .lead{margin-left:38%}
 }
 @media(min-width:1340px){.side{display:block;position:absolute;top:120px;right:22px;writing-mode:vertical-rl;color:#ffc72cb3;font:400 2.1rem/1 "Barlow Condensed",sans-serif;letter-spacing:.3em;text-transform:uppercase;text-shadow:0 1px 10px #071a30}.side.left{right:auto;left:22px;transform:rotate(180deg)}}
-@media(max-width:759px){h1,h2{letter-spacing:.045em}h1>span+span{margin-left:.35em}h1>span+span+span{margin-left:.35em}h2 .gold{margin-left:.45em}.chatbtn{width:56px;height:54px;padding:0;font-size:0;gap:0}.chatbtn svg{width:26px;height:26px}}
+@media(max-width:759px){h1,h2{letter-spacing:.045em}h1>span+span{margin-left:.35em}h1>span+span+span{margin-left:.35em}h2 .gold{margin-left:.45em}.chatbtn{padding:11px 15px;font-size:1.6rem;gap:8px}.chatbtn svg{width:25px;height:25px}.chatbtn .long{display:none}header .wrap{padding:0 14px}header .name{gap:8px}header .name svg{width:72px;height:72px}}
 </style>
 </head>
 <body>
@@ -229,7 +233,8 @@ p,.info div,.lines{line-height:1.75}.lead{font-size:1.35rem}
 
 <header><div class="wrap">
   <span class="name"><svg aria-hidden="true"><use href="#mark"/></svg><span class="brand"><b>North Bay</b> Leak Locators</span></span>
-  <nav><a href="#services">Services</a><a href="#who">Who we help</a><a href="#contractors">Contractors</a><a href="#lines">What’s down there</a><a class="btn" href="#contact">Contact</a></nav>
+  <nav><a href="#services">Services</a><a href="#who">Who we help</a><a href="#contractors">Contractors</a><a href="#lines">What’s down there</a><a class="btn blue" href="#contact">Contact</a></nav>
+  <button class="btn chatbtn" type="button" aria-label="Chat with us" aria-expanded="false" aria-controls="chat"><svg aria-hidden="true"><use href="#text"/></svg><span>Chat<span class="long"> with us</span></span></button>
 </div></header>
 
 <main>
@@ -388,7 +393,6 @@ p,.info div,.lines{line-height:1.75}.lead{font-size:1.35rem}
   <a class="btn" href="#contact"><svg aria-hidden="true"><use href="#phone"/></svg>Call</a>
   <a class="btn blue" href="#contact"><svg aria-hidden="true"><use href="#text"/></svg>Text</a>
 </div>
-<button class="btn blue chatbtn" type="button" aria-label="Chat" aria-expanded="false" aria-controls="chat"><svg aria-hidden="true"><use href="#text"/></svg>Chat</button>
 <section class="chat" id="chat" role="dialog" aria-label="Chat with North Bay Leak Locators" hidden>
   <header><span>North Bay Leak Locators</span><button type="button" aria-label="Close chat">&times;</button></header>
   <div class="log" role="log"></div>
