@@ -113,7 +113,7 @@ const FAILED = "That didn't go through. Please call us instead.";
     form.replaceChildren(button('Start over', 'blue'));
     form.onsubmit = e => { e.preventDefault(); step = 0; lead = { from: 'Chat' }; log.replaceChildren(); ask(); };
   }
-  const show = on => { box.hidden = !on; open.hidden = on; open.style.display = on ? 'none' : ''; open.setAttribute('aria-expanded', on);
+  const show = on => { box.hidden = !on; open.style.visibility = on ? 'hidden' : ''; open.setAttribute('aria-expanded', on);
     if (on && !started) { started = true; ask(); } else if (on) form.querySelector('input,button')?.focus(); else open.focus(); };
   open.onclick = () => show(true);
   box.querySelector('header button').onclick = () => show(false);
