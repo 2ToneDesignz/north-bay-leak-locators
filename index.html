@@ -185,6 +185,12 @@ p,.info div,.lines{line-height:1.75}.lead{font-size:1.35rem}
 }
 @media(min-width:1340px){.side{display:block;position:absolute;top:120px;right:22px;writing-mode:vertical-rl;color:#ffc72cb3;font:400 2.1rem/1 "Barlow Condensed",sans-serif;letter-spacing:.3em;text-transform:uppercase;text-shadow:0 1px 10px #071a30}.side.left{right:auto;left:22px;transform:rotate(180deg)}}
 @media(max-width:759px){h1,h2{letter-spacing:.045em}h1>span+span{margin-left:.35em}h1>span+span+span{margin-left:.35em}h2 .gold{margin-left:.45em}.chatbtn{padding:11px 15px;font-size:1.6rem;gap:8px}.chatbtn svg{width:25px;height:25px}.chatbtn .long{display:none}header .wrap{padding:0 14px}header .name{gap:8px}header .name svg{width:72px;height:72px}}
+/* Big sideways "Bay Area local": shows on every screen size, with a column kept clear for it. */
+#local .side{display:block;position:absolute;top:120px;right:60px;writing-mode:vertical-rl;color:#ffc72c;font:400 6.3rem/1 "Barlow Condensed",sans-serif;letter-spacing:.1em;white-space:nowrap;text-transform:uppercase;text-shadow:0 1px 10px #071a30}
+#local{min-height:900px}
+@media(max-width:1579px){#local .wrap{padding-right:200px}}
+@media(max-width:1099px){#local .info{grid-template-columns:1fr}#local .info>div{transform:none!important}}
+@media(max-width:759px){#local .side{font-size:4.2rem;top:100px;right:26px}#local .wrap{padding-right:112px}#local{min-height:640px}}
 </style>
 </head>
 <body>
